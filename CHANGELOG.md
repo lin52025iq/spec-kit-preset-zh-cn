@@ -4,6 +4,12 @@ All notable changes to this preset will be documented in this file.
 
 The project follows Semantic Versioning.
 
+## 0.0.4
+
+- Translate all five templates from the Spec Kit v1.4.6 source, preserving their structure and examples.
+- Keep localized command descriptions, upstream scripts and handoffs, and the fixed clarification and convergence formats.
+- Preserve canonical `data-model.md` field references when localizing tasks, and document agent integration support.
+
 ## 0.0.3
 
 - Prepare the Simplified Chinese preset for submission to the official Spec Kit Community Presets catalog.

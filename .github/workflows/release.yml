@@ -1,0 +1,39 @@
+name: 发布中文预设
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.event.created
+    runs-on: ubuntu-24.04
+    steps:
+      - name: 检出标签对应的提交
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 核对版本并打包预设
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          ruby -ryaml -e '
+            version = YAML.safe_load_file("preset.yml").fetch("preset").fetch("version")
+            tag = ENV.fetch("RELEASE_TAG")
+            abort "标签 #{tag} 与 preset.yml 中的版本 #{version} 不一致" unless tag == "v#{version}"
+          '
+          git archive --format=zip --output="$RUNNER_TEMP/latest.zip" HEAD -- \
+            preset.yml README.md LICENSE CHANGELOG.md commands templates
+
+      - name: 创建正式 Release 并上传附件
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$RELEASE_TAG" "$RUNNER_TEMP/latest.zip" \
+            --verify-tag --title "$RELEASE_TAG" --generate-notes --latest
