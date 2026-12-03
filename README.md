@@ -23,7 +23,7 @@ Preset 应在已经通过 `specify init` 初始化的 Spec Kit 项目中安装�
 通过 [GitHub Latest Release](https://github.com/lin52025iq/spec-kit-preset-zh-cn/releases/latest) 的 `latest.zip` 附件安装最新稳定版：
 
 ```bash
-specify preset add --from https://github.com/lin52025iq/spec-kit-preset-zh-cn/releases/latest/download/latest.zip
+specify preset add --from https://github.com/lin52025iq/spec-kit-preset-zh-cn/releases/download/v0.0.4/latest.zip
 ```
 
 该地址会随 GitHub 标记为 Latest 的正式版本更新。社区目录提交使用对应版本的固定 ZIP 地址，便于核对发布包。
